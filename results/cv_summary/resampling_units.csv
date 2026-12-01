@@ -1,0 +1,5 @@
+unit,population,n_rows,n_trojan_free_rows,n_units,units_with_trojan_free,units_with_infected,units_with_both,largest_unit_rows
+p4_group_0.999,all,907,21,43,14,37,8,149
+p4_group_0.999,p3,877,14,35,9,30,4,149
+family,all,907,21,18,16,18,16,146
+family,p3,877,14,10,9,10,9,146

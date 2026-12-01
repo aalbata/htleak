@@ -1,0 +1,15 @@
+# Raw third-party data (downloaded at run time)
+data/raw/*.tar.gz
+data/raw/extracted/
+data/raw/independent/
+
+# Per-run artifact directories (aggregated summaries are tracked)
+results/20*-*/
+results/extension_runs/
+
+# Environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/

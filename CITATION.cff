@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "HTLeak"
+abstract: "Evaluation protocol and toolkit for measuring design leakage in machine-learning hardware-Trojan detection: duplicate census, grouped splitting comparators with leakage assertions, common-population evaluation with group-level intervals, and mechanism diagnostics."
+type: software
+version: 1.1.0
+license: MIT
+repository-code: "https://github.com/aalbata/htleak"
+authors:
+  - family-names: Almiani
+    given-names: Mudar M.
+  - family-names: Vamsi
+    given-names: Bandi
+  - family-names: Al Bataineh
+    given-names: Ali
+    orcid: "https://orcid.org/0000-0001-9530-7950"
+keywords:
+  - hardware Trojan detection
+  - data leakage
+  - evaluation protocols
+  - machine learning

@@ -1,0 +1,17 @@
+{
+  "source_files": [
+    "preprocess_data.py",
+    "main.py"
+  ],
+  "source_commit": "1384bb113bf4a468ab51ef06e94b47636e33d19e",
+  "deviations": [
+    "pandas DataFrame.append replaced by pandas.concat with identical row order",
+    "LabelEncoder on the label column replaced by the equivalent sorted mapping ('Trojan Free' -> 0, 'Trojan Infected' -> 1)",
+    "np.bool replaced by bool",
+    "LogisticRegression(multi_class='ovr') omitted (removed in scikit-learn; binary liblinear is one-vs-rest)",
+    "XGBClassifier uses tree_method='exact', the 2020 default for small data",
+    "GradientBoostingClassifier receives random_state=seed (unset in the release)",
+    "Keras MLP re-implemented in PyTorch with the same layers (15 ReLU, 75 ReLU, 2 softmax), Glorot-uniform weights, zero biases, Adam(lr=1e-3, eps=1e-7), categorical cross-entropy, 50 epochs, batch size 10, no shuffling"
+  ],
+  "environment": "All classifiers run in the library versions pinned in requirements.txt; the software environment of 2020 was not rebuilt."
+}

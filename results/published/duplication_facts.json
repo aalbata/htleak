@@ -1,0 +1,18 @@
+{
+  "complete_rows": 906,
+  "trojan_free_rows": 21,
+  "appended_copies": 2120,
+  "copies_of_trojan_free_rows": 2120,
+  "distinct_rows_copied": 15,
+  "trojan_free_rows_never_copied": 6,
+  "largest_number_of_copies_of_one_row": 763,
+  "split_seed": 1,
+  "test_rows": 908,
+  "trojan_free_test_rows": 648,
+  "features_released": 49,
+  "features_retained": 25,
+  "test_rows_identical_in_retained_features": 656,
+  "trojan_free_test_rows_identical_in_retained_features": 648,
+  "test_rows_identical_in_all_features": 655,
+  "trojan_free_test_rows_identical_in_all_features": 648
+}

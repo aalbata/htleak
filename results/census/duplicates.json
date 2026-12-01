@@ -1,0 +1,54 @@
+{
+  "n_rows": 907,
+  "n_features": 49,
+  "n_rows_with_missing_values": 1,
+  "n_distinct_feature_vectors": 879,
+  "exact_duplicate_pairs": 46,
+  "exact_pairs_different_design_id": 42,
+  "exact_pairs_different_label": 0,
+  "exact_groups_larger_than_two": [
+    {
+      "size": 7,
+      "designs": [
+        "rs232_t200",
+        "rs232_t400",
+        "rs232_t500",
+        "rs232_t600",
+        "rs232_t700",
+        "rs232_t900",
+        "rs232_t901"
+      ]
+    },
+    {
+      "size": 3,
+      "designs": [
+        "c6288_t064",
+        "c6288_t095",
+        "c6288_t096"
+      ]
+    },
+    {
+      "size": 3,
+      "designs": [
+        "ethernetmac10ge_t710",
+        "ethernetmac10ge_t720",
+        "ethernetmac10ge_t730"
+      ]
+    },
+    {
+      "size": 3,
+      "designs": [
+        "aes_t1800",
+        "aes_t1900",
+        "aes_t500"
+      ]
+    }
+  ],
+  "near_duplicate_pairs": {
+    "0.99": 47810,
+    "0.999": 18292,
+    "0.9995": 13889,
+    "0.9999": 8375
+  },
+  "exact_duplicate_groups_after_design_union": 877
+}

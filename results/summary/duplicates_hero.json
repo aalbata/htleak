@@ -1,0 +1,8 @@
+{
+ "n_rows": 907,
+ "exact_duplicate_pairs": 46,
+ "near_duplicate_pairs": 18292,
+ "near_threshold": 0.999,
+ "near_dup_pairs_spanning_train_test": 3903,
+ "test_rows_with_near_dup_in_train": 135
+}

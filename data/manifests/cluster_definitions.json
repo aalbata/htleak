@@ -1,0 +1,115 @@
+{
+  "0p999": {
+    "p4_groups_after_design_union": {
+      "cluster_assignment_sha256": "59bb25bf1abb0a5e1735409288c1541b5f4e1dae872691155168712436a3ab96",
+      "largest_cluster_rows": 149,
+      "mixed_label_cluster_ids": [
+        0,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "n_clusters": 43,
+      "n_mixed_label_clusters": 8,
+      "n_nonsingleton_clusters": 34,
+      "n_singletons": 9
+    },
+    "similarity_components": {
+      "cluster_assignment_sha256": "f8226f6876e319c00b3cf5981590849820df4447e3f820b9179f0d8c63c49f9d",
+      "largest_cluster_rows": 148,
+      "mixed_label_cluster_ids": [
+        0,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "n_clusters": 44,
+      "n_mixed_label_clusters": 8,
+      "n_nonsingleton_clusters": 34,
+      "n_singletons": 10
+    },
+    "threshold": 0.999
+  },
+  "0p9995": {
+    "p4_groups_after_design_union": {
+      "cluster_assignment_sha256": "fd1c45edbb9ede0841fed9ad3f7ca4d3a140aeab1e9be24ddec7c185c33afe6f",
+      "largest_cluster_rows": 97,
+      "mixed_label_cluster_ids": [
+        7,
+        8,
+        13,
+        16,
+        18,
+        20,
+        21,
+        55
+      ],
+      "n_clusters": 74,
+      "n_mixed_label_clusters": 8,
+      "n_nonsingleton_clusters": 52,
+      "n_singletons": 22
+    },
+    "similarity_components": {
+      "cluster_assignment_sha256": "576764fb89406eb20d12a92d066ce76d6fb3a0dedaa29b24ebd6644c94f6d03e",
+      "largest_cluster_rows": 97,
+      "mixed_label_cluster_ids": [
+        7,
+        8,
+        13,
+        16,
+        18,
+        20,
+        21,
+        55
+      ],
+      "n_clusters": 76,
+      "n_mixed_label_clusters": 8,
+      "n_nonsingleton_clusters": 52,
+      "n_singletons": 24
+    },
+    "threshold": 0.9995
+  },
+  "0p9999": {
+    "p4_groups_after_design_union": {
+      "cluster_assignment_sha256": "b4d75176bb70e3f9dc01bc80aff7133b05f6bca4929282c26b7cb27781a37354",
+      "largest_cluster_rows": 49,
+      "mixed_label_cluster_ids": [
+        7,
+        8,
+        16,
+        18,
+        21,
+        22
+      ],
+      "n_clusters": 122,
+      "n_mixed_label_clusters": 6,
+      "n_nonsingleton_clusters": 89,
+      "n_singletons": 33
+    },
+    "similarity_components": {
+      "cluster_assignment_sha256": "39f8afa7c7faa2e0829e995c5cbc35807be538994503f660929d750c4418d144",
+      "largest_cluster_rows": 49,
+      "mixed_label_cluster_ids": [
+        7,
+        8,
+        16,
+        18,
+        21,
+        22
+      ],
+      "n_clusters": 124,
+      "n_mixed_label_clusters": 6,
+      "n_nonsingleton_clusters": 88,
+      "n_singletons": 36
+    },
+    "threshold": 0.9999
+  }
+}

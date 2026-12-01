@@ -1,0 +1,24 @@
+{
+ "held_out_families": [
+  "aes",
+  "c2670",
+  "c3540",
+  "c5315",
+  "c6288",
+  "rs232",
+  "s13207",
+  "s1423",
+  "s15850",
+  "s35932"
+ ],
+ "never_held_out": [
+  "b15",
+  "ethernetmac10ge",
+  "memctrl",
+  "pic16f84",
+  "s38417",
+  "s38584",
+  "vga_lcd",
+  "wb_conmax"
+ ]
+}

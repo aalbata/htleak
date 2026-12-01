@@ -1,0 +1,12 @@
+comparator,population,n_rows,n_trojan_free_rows,n_infected_rows,n_units,units_with_trojan_free,units_with_infected,units_with_both,largest_unit_rows
+P1,all,907,21,886,907,21,886,0,1
+PX,all,907,21,886,877,16,861,0,7
+P2,all,907,21,886,901,16,885,0,3
+P4_0p999,all,907,21,886,43,14,37,8,149
+P4_0p9995,all,907,21,886,74,16,66,8,97
+P4_0p9999,all,907,21,886,122,16,112,6,49
+P4log_0p999,all,907,21,886,53,16,44,7,144
+P4rank_0p999,all,907,21,886,143,15,140,12,108
+P4raw_0p999,all,907,21,886,13,8,13,8,431
+P4euc_0p999,all,907,21,886,78,16,69,7,137
+P3,p3,877,14,863,10,9,10,9,146

@@ -1,0 +1,5 @@
+threshold,n_components,n_p4_groups,largest_group_rows,n_singleton_groups,n_mixed_label_groups,n_groups_with_trojan_free,n_groups_spanning_families
+0.99,19,18,254,3,11,12,5
+0.999,44,43,149,9,8,14,3
+0.9995,76,74,97,22,8,16,2
+0.9999,124,122,49,33,6,16,0

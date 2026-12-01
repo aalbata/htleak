@@ -1,0 +1,130 @@
+# Hyperparameters, split settings, and source archives of the study.
+seeds: [0, 1, 2, 3, 4]
+
+data:
+  raw_dir: data/raw
+  extracted:
+    hero: data/raw/extracted/Hardware-Trojan-Detection-1384bb113bf4a468ab51ef06e94b47636e33d19e/Data/HEROdata2.xlsx
+    pt1721_ast: data/raw/extracted/Hardware-Trojan-Detection-85e07d6dd7f50cf16d0cafc78f5f255ce78484c9/AST3/ast_tj_rtl.pkl
+    pt1721_dfg: data/raw/extracted/Hardware-Trojan-Detection-85e07d6dd7f50cf16d0cafc78f5f255ce78484c9/DFG3/dfg_tj_rtl.pkl
+  sources:
+    - name: PT1721_Hardware-Trojan-Detection
+      commit: 85e07d6dd7f50cf16d0cafc78f5f255ce78484c9
+      url: https://codeload.github.com/PT1721/Hardware-Trojan-Detection/tar.gz/85e07d6dd7f50cf16d0cafc78f5f255ce78484c9
+      sha256: f4655584c9183180e5e13150bb4364a6cfd2197a45f4cdc1b0d9b6d41e9760c2
+    - name: Kkalais_Hardware-Trojan-Detection
+      commit: 1384bb113bf4a468ab51ef06e94b47636e33d19e
+      url: https://codeload.github.com/Kkalais/Hardware-Trojan-Detection/tar.gz/1384bb113bf4a468ab51ef06e94b47636e33d19e
+      sha256: 2b4597a6590e63e96131991fdc6d007f8f976aee2e1582f16ba8ad7d66135ad2
+
+splits:
+  test_frac: 0.15          # P1
+  val_frac: 0.15           # P1
+  p2_outer_folds: 5        # StratifiedGroupKFold
+  p2_inner_folds: 4        # group-aware validation carve-out
+  p3_min_family_rows_hero: 19    # families smaller than this stay in training
+  p3_families_pt1721: [rs232, pic16f84]  # only multi-member infected families
+  p4_primary_threshold: 0.999
+  p4_sensitivity_thresholds: [0.999, 0.9995, 0.9999]
+  p4_outer_folds: 5
+  p4_inner_folds: 4
+
+cv:
+  # Repeated K-fold design with pooled out-of-fold predictions (src/run_cv.py).
+  outer_folds: 5
+  inner_folds: 4
+  repetitions: [0, 1, 2, 3, 4]
+  # Grouping-sensitivity comparators (outside the declared test family).
+  sensitivity_comparators:
+    - {name: P4log_0p999, representation: log1p_zscore, threshold: 0.999}
+    - {name: P4rank_0p999, representation: rank_zscore, threshold: 0.999}
+    - {name: P4raw_0p999, representation: raw, threshold: 0.999}
+    # Euclidean distance on the standardized features; the radius is chosen so
+    # that the graph has as many edges as the cosine graph at the threshold.
+    - {name: P4euc_0p999, representation: zscore, threshold: 0.999,
+       metric: euclidean_matched_edges}
+
+inference:
+  # Resampling of independent units for pooled out-of-fold metrics.
+  bootstrap_replicates: 2000
+  bootstrap_seed: 20261003
+  primary_unit: p4_group_0.999     # similarity groups at the primary threshold
+  sensitivity_unit: family         # base-circuit families
+  # Validation-only operating threshold: maximise validation macro-F1 over
+  # 0.5 and the midpoints of sorted validation scores; ties go to the value
+  # closest to 0.5.
+  threshold_rule: validation_macro_f1
+
+deduplication:
+  # Seeds of the frozen P1 splits of the fixed-test removal diagnostic.
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  removal_fractions: [0.0, 0.25, 0.5, 0.75, 1.0]
+  matched_control_replicates: 5
+  # Fixed-test removal diagnostic: removes P1 training rows that have a near
+  # neighbour in the frozen test partition. The selection uses test covariates,
+  # so this is a diagnostic and not an evaluation protocol.
+  similarity_threshold: 0.999
+
+published:
+  # Initialization seeds of the re-implemented MLP on the released split; the
+  # released code sets no seed for this model.
+  mlp_initialization_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+
+metrics:
+  primary: macro_f1
+  threshold: 0.5
+  duplicate_cosine_near: 0.999
+
+models:
+  tabular:
+    logreg:
+      grid: [{C: 0.01}, {C: 0.1}, {C: 1.0}, {C: 10.0}]
+      fixed: {max_iter: 5000, class_weight: balanced, solver: lbfgs}
+    rf:
+      grid: [{max_depth: null, min_samples_leaf: 1}, {max_depth: null, min_samples_leaf: 3},
+             {max_depth: 8, min_samples_leaf: 1},   {max_depth: 8, min_samples_leaf: 3}]
+      # n_jobs is fixed because the parallel sum of tree probabilities depends on
+      # the thread schedule in its last bits.
+      fixed: {n_estimators: 300, class_weight: balanced, n_jobs: 1}
+    xgb:
+      grid: [{max_depth: 3, learning_rate: 0.1}, {max_depth: 3, learning_rate: 0.3},
+             {max_depth: 6, learning_rate: 0.1}, {max_depth: 6, learning_rate: 0.3}]
+      # n_jobs is fixed because histogram sums depend on the thread count.
+      fixed: {n_estimators: 300, subsample: 0.8, colsample_bytree: 0.8,
+              eval_metric: logloss, early_stopping_rounds: 20, n_jobs: 1}
+    mlp:
+      grid: [{lr: 0.001, dropout: 0.0}, {lr: 0.001, dropout: 0.5},
+             {lr: 0.01,  dropout: 0.0}, {lr: 0.01,  dropout: 0.5}]
+      # One intra-op thread makes training independent of the core count.
+      fixed: {hidden: [64, 32], max_epochs: 200, patience: 10, batch_size: 64,
+              torch_threads: 1}
+  graph:
+    gcn:
+      grid: [{hidden: 32, lr: 0.001}, {hidden: 32, lr: 0.01},
+             {hidden: 64, lr: 0.001}, {hidden: 64, lr: 0.01}]
+      fixed: {embed_dim: 32, max_epochs: 200, patience: 20}
+    gat:
+      grid: [{hidden: 32, lr: 0.001}, {hidden: 32, lr: 0.01},
+             {hidden: 64, lr: 0.001}, {hidden: 64, lr: 0.01}]
+      fixed: {embed_dim: 32, heads: 4, max_epochs: 200, patience: 20}
+    meanpool_mlp:              # edge-blind node-type histogram MLP (Hist. MLP)
+      grid: [{hidden: 32, lr: 0.001}, {hidden: 32, lr: 0.01},
+             {hidden: 64, lr: 0.001}, {hidden: 64, lr: 0.01}]
+      fixed: {max_epochs: 200, patience: 20}
+
+independent:
+  # Hayashi and Ruggiero, "Hardware Trojan Dataset of RISC-V and Web3",
+  # Zenodo record 11035341 (CC BY 4.0), version 1.0, 2024-04-22.
+  raw_dir: data/raw/independent
+  threshold: 0.999
+  files:
+    - name: RISCV_benchmarks_Verilog.zip
+      url: https://zenodo.org/api/records/11035341/files/RISCV_benchmarks_Verilog.zip/content
+      sha256: f6db6fe4fae492cb55665e8668e8f88bae2639b3784d631963b51ff4a902b5f6
+    - name: MINER_benchmarks_Verilog.zip
+      url: https://zenodo.org/api/records/11035341/files/MINER_benchmarks_Verilog.zip/content
+      sha256: 5af80142cbf26ce7df5102ace85af6ccd0d5bf2bf807831745cd42dd4d1f1b98
+    - name: WALLET_benchmarks_Verilog.zip
+      url: https://zenodo.org/api/records/11035341/files/WALLET_benchmarks_Verilog.zip/content
+      sha256: f24a0ba6cbfe4a2408cc77922aa6f304820dbe5de5b1a2f9cbca6f8ffab42a06
+

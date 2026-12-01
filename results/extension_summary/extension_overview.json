@@ -1,0 +1,19 @@
+{
+  "all_artifact_hashes_verified": true,
+  "dedup_fractions": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "generated_utc": "2026-12-01T15:28:22.150395+00:00",
+  "matched_control_replicates": 5,
+  "n_completed_runs": 3660,
+  "n_verified_artifacts": 26535,
+  "p4_thresholds": [
+    0.999,
+    0.9995,
+    0.9999
+  ]
+}

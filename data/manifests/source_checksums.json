@@ -1,0 +1,8 @@
+{
+  "configs\\base.yaml": "1a3a19cd1159a235a06df46be36738e9eb67d67dcb24324eff67a8a77784aeae",
+  "data\\raw\\Kkalais_Hardware-Trojan-Detection.tar.gz": "2b4597a6590e63e96131991fdc6d007f8f976aee2e1582f16ba8ad7d66135ad2",
+  "data\\raw\\PT1721_Hardware-Trojan-Detection.tar.gz": "f4655584c9183180e5e13150bb4364a6cfd2197a45f4cdc1b0d9b6d41e9760c2",
+  "data\\raw\\extracted\\Hardware-Trojan-Detection-1384bb113bf4a468ab51ef06e94b47636e33d19e\\Data\\HEROdata2.xlsx": "ce30c1a623decd0ac2494769d23a227b2c66f91c0a61442cb903c110bbfa9be6",
+  "data\\raw\\extracted\\Hardware-Trojan-Detection-85e07d6dd7f50cf16d0cafc78f5f255ce78484c9\\AST3\\ast_tj_rtl.pkl": "6a8998ec19273374469ef06036b5d79e2034925699697062d658012e2f6f6bbd",
+  "data\\raw\\extracted\\Hardware-Trojan-Detection-85e07d6dd7f50cf16d0cafc78f5f255ce78484c9\\DFG3\\dfg_tj_rtl.pkl": "fa81cc3c4aa3c50247e4bc1cd06d3b3272db587a1eaf52ceed624252fec1ed04"
+}

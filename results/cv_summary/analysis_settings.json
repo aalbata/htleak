@@ -1,0 +1,17 @@
+{
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 20261003,
+  "units": [
+    "p4_group_0.999",
+    "family"
+  ],
+  "populations": {
+    "all": 907,
+    "p3": 877
+  },
+  "threshold_rules": [
+    "fixed",
+    "validation"
+  ],
+  "bh_family": "per unit, threshold rule and metric: P1 versus each other comparator for four models (all-row population; P3 on its 877-row population)"
+}

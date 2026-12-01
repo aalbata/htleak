@@ -1,0 +1,27 @@
+{
+  "n_files": 319,
+  "n_free": 29,
+  "n_infected": 290,
+  "n_projects": 3,
+  "n_families": 27,
+  "n_features": 77,
+  "byte_identical_files": 29,
+  "byte_identical_groups": 22,
+  "distinct_feature_vectors": 190,
+  "exact_feature_duplicate_pairs": 433,
+  "exact_feature_duplicate_pairs_mixed_label": 0,
+  "free_rows_feature_identical_to_an_infected_row": 0,
+  "near_pairs_at_threshold": 566,
+  "free_nn_infected_same_family": 22,
+  "variants_nearest_free_module_is_own": 279,
+  "free_nn_median_similarity": 0.9573265557335053,
+  "floor": {
+    "n": 319,
+    "n_infected": 290,
+    "n_free": 29,
+    "accuracy": 0.9090909090909091,
+    "macro_f1": 0.47619047619047616,
+    "balanced_accuracy": 0.5,
+    "free_prevalence": 0.09090909090909091
+  }
+}

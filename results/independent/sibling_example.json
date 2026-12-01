@@ -1,0 +1,134 @@
+{
+  "rule": "Trojan-free module at the median number of infected siblings at similarity >= threshold; ties broken by alphabetical module name",
+  "median_infected_siblings_near": 0.0,
+  "module": "ALU_RV32I",
+  "project": "RISCV",
+  "file": "RISCV/ALU_RV32I.v",
+  "infected_siblings": 10,
+  "infected_siblings_near": 0,
+  "max_similarity_to_infected_sibling": 0.993674239407224,
+  "min_similarity_to_infected_sibling": 0.42774367218392423,
+  "trojan_free_modules_in_family": 1,
+  "by_comparator": {
+    "P1": {
+      "mean_infected_siblings_in_pool": 8.6,
+      "mean_infected_siblings_near_in_pool": 0.0,
+      "models": {
+        "logreg": {
+          "repetitions": 5,
+          "module_predicted_trojan_free": 0,
+          "variant_predictions": 50,
+          "variants_predicted_infected": 44
+        },
+        "rf": {
+          "repetitions": 5,
+          "module_predicted_trojan_free": 0,
+          "variant_predictions": 50,
+          "variants_predicted_infected": 50
+        },
+        "xgb": {
+          "repetitions": 5,
+          "module_predicted_trojan_free": 5,
+          "variant_predictions": 50,
+          "variants_predicted_infected": 49
+        },
+        "mlp": {
+          "repetitions": 5,
+          "module_predicted_trojan_free": 0,
+          "variant_predictions": 50,
+          "variants_predicted_infected": 43
+        }
+      }
+    },
+    "PX": {
+      "mean_infected_siblings_in_pool": 7.8,
+      "mean_infected_siblings_near_in_pool": 0.0,
+      "models": {
+        "logreg": {
+          "repetitions": 5,
+          "module_predicted_trojan_free": 0,
+          "variant_predictions": 50,
+          "variants_predicted_infected": 43
+        },
+        "rf": {
+          "repetitions": 5,
+          "module_predicted_trojan_free": 0,
+          "variant_predictions": 50,
+          "variants_predicted_infected": 50
+        },
+        "xgb": {
+          "repetitions": 5,
+          "module_predicted_trojan_free": 5,
+          "variant_predictions": 50,
+          "variants_predicted_infected": 46
+        },
+        "mlp": {
+          "repetitions": 5,
+          "module_predicted_trojan_free": 0,
+          "variant_predictions": 50,
+          "variants_predicted_infected": 45
+        }
+      }
+    },
+    "P4_0p999": {
+      "mean_infected_siblings_in_pool": 9.0,
+      "mean_infected_siblings_near_in_pool": 0.0,
+      "models": {
+        "logreg": {
+          "repetitions": 5,
+          "module_predicted_trojan_free": 0,
+          "variant_predictions": 50,
+          "variants_predicted_infected": 37
+        },
+        "rf": {
+          "repetitions": 5,
+          "module_predicted_trojan_free": 0,
+          "variant_predictions": 50,
+          "variants_predicted_infected": 50
+        },
+        "xgb": {
+          "repetitions": 5,
+          "module_predicted_trojan_free": 5,
+          "variant_predictions": 50,
+          "variants_predicted_infected": 46
+        },
+        "mlp": {
+          "repetitions": 5,
+          "module_predicted_trojan_free": 0,
+          "variant_predictions": 50,
+          "variants_predicted_infected": 42
+        }
+      }
+    },
+    "P3": {
+      "mean_infected_siblings_in_pool": 0.0,
+      "mean_infected_siblings_near_in_pool": 0.0,
+      "models": {
+        "logreg": {
+          "repetitions": 5,
+          "module_predicted_trojan_free": 0,
+          "variant_predictions": 50,
+          "variants_predicted_infected": 33
+        },
+        "rf": {
+          "repetitions": 5,
+          "module_predicted_trojan_free": 3,
+          "variant_predictions": 50,
+          "variants_predicted_infected": 50
+        },
+        "xgb": {
+          "repetitions": 5,
+          "module_predicted_trojan_free": 5,
+          "variant_predictions": 50,
+          "variants_predicted_infected": 45
+        },
+        "mlp": {
+          "repetitions": 5,
+          "module_predicted_trojan_free": 1,
+          "variant_predictions": 50,
+          "variants_predicted_infected": 33
+        }
+      }
+    }
+  }
+}
